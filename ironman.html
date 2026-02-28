@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Redesign | Iron Man 3D</title>
+    <style>
+        body { margin: 0; background: #050505; overflow: hidden; font-family: 'Helvetica', sans-serif; }
+        #canvas-container { width: 100vw; height: 100vh; }
+        .ui-overlay { position: absolute; top: 10%; left: 5%; color: white; pointer-events: none; }
+        h1 { font-size: 5rem; text-transform: uppercase; margin: 0; letter-spacing: -2px; opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="ui-overlay">
+        <h1 id="title">Iron Man</h1>
+        <p id="subtitle" style="opacity: 0;">Mark LXXXV - Systems Online</p>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import gsap from 'https://cdn.skypack.dev/gsap';
+
+        // 1. Scene Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.toneMapping = THREE.ReinhardToneMapping;
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // 2. Lighting (Cinematic Red/Blue rim lighting)
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xff0000, 2); // Red Rim
+        keyLight.position.set(5, 5, -5);
+        scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0x00aaff, 1.5); // Blue Accent
+        fillLight.position.set(-5, 0, 5);
+        scene.add(fillLight);
+
+        // 3. Load Iron Man Model
+        const loader = new GLTFLoader();
+        let ironman;
+
+        loader.load('ironman.glb', (gltf) => {
+            ironman = gltf.scene;
+            ironman.scale.set(2, 2, 2); // Adjust scale as needed
+            ironman.position.y = -2;
+            scene.add(ironman);
+
+            // GSAP Entrance Animation
+            gsap.from(ironman.position, { y: -10, duration: 2, ease: "power4.out" });
+            gsap.from(ironman.rotation, { y: Math.PI * 2, duration: 2, ease: "power2.inOut" });
+            
+            // Text Animations
+            gsap.to("#title", { opacity: 1, x: 20, duration: 1, delay: 0.5 });
+            gsap.to("#subtitle", { opacity: 0.7, x: 20, duration: 1, delay: 0.8 });
+        }, 
+        (xhr) => console.log((xhr.loaded / xhr.total * 100) + '% loaded'),
+        (error) => console.error('Error loading model', error));
+
+        camera.position.z = 5;
+
+        // 4. Controls & Mouse Interactivity
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.5;
+
+        // 5. Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>
