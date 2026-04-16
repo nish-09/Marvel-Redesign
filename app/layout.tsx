@@ -16,25 +16,25 @@ const cinzel = Cinzel({
 })
 
 export const metadata: Metadata = {
-  title: 'MCU Nexus | Enter the Marvel Cinematic Universe',
+  title: 'Marvel Movies | Marvel Cinematic Universe (MCU) | Marvel Studio Films',
   description: 'An immersive, cinematic digital experience to explore the Marvel Cinematic Universe through interactive timelines, character arcs, and multiverse portals.',
-  // icons: {
-  //   icon: [
-  //     {
-  //       url: '/icon-light-32x32.png',
-  //       media: '(prefers-color-scheme: light)',
-  //     },
-  //     {
-  //       url: '/icon-dark-32x32.png',
-  //       media: '(prefers-color-scheme: dark)',
-  //     },
-  //     {
-  //       url: '/icon.svg',
-  //       type: 'image/svg+xml',
-  //     },
-  //   ],
-  //   // apple: '/apple-icon.png',
-  // },
+  icons: {
+    icon: [
+      {
+        url: '/icon-light-32x32.png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/icon-dark-32x32.png',
+        media: '(prefers-color-scheme: dark)',
+      },
+      {
+        url: '/images/favicon.png',
+        type: 'image/svg+xml',
+      },
+    ],
+    apple: '/images/favicon.png',
+  },
 }
 
 export const viewport: Viewport = {
